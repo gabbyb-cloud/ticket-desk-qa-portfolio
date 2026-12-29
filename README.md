@@ -1,45 +1,27 @@
-# Ticket Desk | QA Engineering Portfolio
+# Ticket Desk QA
 
-A local ticket-management application with a JSON API, server-rendered forms, and Playwright API/browser tests. My engineering work focuses on test design, security validation, isolated infrastructure, and CI evidence review, developed with AI assistance.
+A local ticket-management application and automated test suite for sign-in, access control and support-ticket workflows.
 
-## Engineering highlights
+[Try the browser simulation](https://gabbyb-cloud.github.io/gabbyb-portfolio-2027/demos/ticket-desk.html?mode=try) · [Verification](docs/VERIFICATION.md) · [Test plan](docs/test-plan.md)
 
-- **Coverage:** the full 32-test standard suite for workflows, validation, authentication, CSRF, and ownership.
-- **Isolation:** fresh application state, sessions, and localhost ports per test; zero configured retries.
-- **Diagnostics:** sanitized JSON, HTML, and JUnit reports without raw errors or browser captures.
-- **CI:** Windows GitHub Actions, locked dependencies, pinned actions, and allowlisted failure reports.
+## What it demonstrates
 
-**Verification:** In the predecessor `gabbyb-cloud/ticket-desk-qa`, all 32 API/Chromium tests passed locally with no failures, skips, or retries; checks and sanitized-report validation also passed.
+- Playwright API and browser testing for authentication, ownership, CSRF and validation.
+- Isolated test state and sanitized diagnostic reports.
+- CI verification with locked dependencies and pinned actions.
 
-The fresh `ticket-desk-qa-portfolio` repository independently passed **Ticket Desk QA #1** on GitHub Actions at commit `40b82ab` (October 29, 2026). Local application tests have not been rerun in the fresh copy. See [verification details](docs/VERIFICATION.md) for historical evidence and the original project's separate EVD-01 results; its artifact-expiration observation remains pending.
+## Engineering evidence
 
-## Stack
+The predecessor project passed **32/32 API/Chromium tests locally** without skips or retries. This standalone portfolio copy independently passed GitHub Actions run **Ticket Desk QA #1** at commit `40b82ab` on October 29, 2026. Its local application tests were not rerun. Evidence and limitations are documented in [VERIFICATION.md](docs/VERIFICATION.md).
 
-TypeScript | Node.js 24 | Express | Zod | server-side sessions | Playwright / Chromium | GitHub Actions
+**Stack:** TypeScript · Node.js 24 · Express · Zod · Playwright · GitHub Actions.
 
-## Quick start
+## Run locally
 
-Requires Node.js **24.x**, npm, and Windows PowerShell. No external account or environment file is needed.
+Requires Node.js 24.x and Windows PowerShell. Run `npm.cmd ci --ignore-scripts` and `npm.cmd start`, then open the printed localhost address with `/login`.
 
-```powershell
-npm.cmd ci --ignore-scripts
-npm.cmd start
-```
+[Setup and testing](docs/TESTING.md) · [Engineering reference](ENGINEERING_REFERENCE.md)
 
-Open the printed localhost address with `/login` appended. Use the [synthetic demo accounts](docs/test-plan.md#2-synthetic-identities-and-ticket-model); never reuse their password for real accounts.
+## Scope and license
 
-See [setup and verification](docs/TESTING.md) for browser installation, test commands, resource guidance, and reporting safeguards.
-
-## Scope and safety
-
-Synthetic localhost HTTP demo only. Data/sessions are memory-only; secrets reset on restart, cookies lack `Secure`, and login rate limiting is absent. Chromium is the only browser covered. This is not production software, an AI integration, or a security/accessibility certification.
-
-Keep credentials and private evidence out of commits. Captures, traces, and video are disabled; specialized evidence probes and private tooling are excluded.
-
-## Documentation and license
-
-- [Architecture and API contract](docs/test-plan.md)
-- [Verification scope](docs/VERIFICATION.md) | [Standard CI](.github/workflows/ci.yml)
-- [MIT license](LICENSE) | [Licensing and attribution](docs/LICENSING.md) | [Third-party notices](docs/THIRD-PARTY-NOTICES.txt)
-
-This is a public, standalone QA engineering portfolio project using synthetic data. Its GitHub Actions CI has passed, as documented in the verification scope. The application is intended for local demonstration and has not been deployed.
+Synthetic localhost demo; memory-only data and sessions. No production authentication guarantee, security certification or accessibility certification. Developed with AI assistance. [MIT license](LICENSE) · [Attribution](docs/LICENSING.md) · [Third-party notices](docs/THIRD-PARTY-NOTICES.txt).
